@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo List</title>
+</head>
+<body>
+  <h1>Todo List</h1>
+  <label for="Kegiatan">Masukan Kegiatan:</label>
+  <input id="Kegiatan" />
+  <button id="kirimBtn" type="button">Kirim</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    let kumpulan = [];
+
+    const input = document.getElementById("Kegiatan");
+    const list = document.getElementById("list");
+    const kirimBtn = document.getElementById("kirimBtn");
+
+    function buatId() {
+      return Date.now();
+    }
+
+    function render() {
+      list.innerHTML = ""; // bersihkan dulu
+
+      kumpulan.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item.text;
+
+        const btn = document.createElement("button");
+        btn.textContent = "Hapus";
+        btn.setAttribute("data-id", item.id);
+
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+
+    function tambah() {
+      const val = input.value.trim();
+      if (!val) {
+        alert("Tulis kegiatannya dulu ya 😉");
+        return;
+      }
+      kumpulan.push({ id: buatId(), text: val });
+      input.value = "";
+      render();
+    }
+
+    function hapusById(id) {
+      kumpulan = kumpulan.filter((it) => String(it.id) !== String(id));
+      render();
+    }
+
+    kirimBtn.addEventListener("click", tambah);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tambah();
+    });
+
+    // Event delegation untuk tombol hapus
+    list.addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") {
+        const id = e.target.getAttribute("data-id");
+        hapusById(id);
+      }
+    });
+  </script>
+</body>
+</html>
